@@ -1,0 +1,69 @@
+continent,country,respondents,avg_comp_usd
+** ALL CONTINENTS **,** ALL COUNTRIES **,73268,80054.0
+Africa,** ALL COUNTRIES **,2664,31066.0
+Africa,Nigeria,517,24333.0
+Africa,South Africa,493,53275.0
+Africa,Egypt,400,18732.0
+Africa,Kenya,270,25384.0
+Africa,Morocco,226,28168.0
+Asia,** ALL COUNTRIES **,15828,41007.0
+Asia,India,6639,32157.0
+Asia,Turkey,1020,26795.0
+Asia,Israel,795,128488.0
+Asia,"Iran, Islamic Republic of...",723,47665.0
+Asia,Pakistan,711,14673.0
+Asia,China,632,55075.0
+Asia,Bangladesh,613,15863.0
+Asia,Indonesia,537,17560.0
+Asia,Philippines,366,27736.0
+Asia,Japan,333,68895.0
+Asia,Viet Nam,317,22083.0
+Asia,Sri Lanka,296,12546.0
+Asia,Taiwan,233,45753.0
+Asia,South Korea,229,60744.0
+Asia,Singapore,226,78451.0
+Asia,Nepal,222,13458.0
+Asia,Malaysia,206,21577.0
+Europe,** ALL COUNTRIES **,30592,68024.0
+Europe,Germany,5395,73095.0
+Europe,United Kingdom of Great Britain and Northern Ireland,4190,89833.0
+Europe,France,2328,58414.0
+Europe,Poland,1732,55525.0
+Europe,Netherlands,1555,74284.0
+Europe,Spain,1521,61609.0
+Europe,Italy,1514,55320.0
+Europe,Russian Federation,1229,45377.0
+Europe,Sweden,1020,67964.0
+Europe,Switzerland,932,113960.0
+Europe,Austria,833,66939.0
+Europe,Czech Republic,692,49859.0
+Europe,Belgium,626,64406.0
+Europe,Ukraine,593,42252.0
+Europe,Romania,581,56217.0
+Europe,Portugal,563,52914.0
+Europe,Greece,548,47076.0
+Europe,Denmark,547,95415.0
+Europe,Norway,479,84731.0
+Europe,Finland,468,64580.0
+Europe,Hungary,466,40073.0
+Europe,Bulgaria,364,45909.0
+Europe,Ireland,332,91887.0
+Europe,Slovenia,286,52484.0
+Europe,Serbia,282,45649.0
+Europe,Slovakia,229,47483.0
+Europe,Lithuania,212,55968.0
+Nomadic / unknown,** ALL COUNTRIES **,37,90097.0
+North America,** ALL COUNTRIES **,17027,134178.0
+North America,United States of America,13543,146874.0
+North America,Canada,2490,100516.0
+North America,Mexico,574,34331.0
+Oceania,** ALL COUNTRIES **,1909,95249.0
+Oceania,Australia,1462,98963.0
+Oceania,New Zealand,440,84718.0
+South America,** ALL COUNTRIES **,3714,38226.0
+South America,Brazil,2109,39170.0
+South America,Argentina,521,41486.0
+South America,Colombia,341,32681.0
+South America,Chile,203,39894.0
+Unknown,** ALL COUNTRIES **,1497,
+Unknown,Unknown,1497,

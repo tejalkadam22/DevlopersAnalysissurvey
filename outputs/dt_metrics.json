@@ -1,0 +1,26 @@
+{
+  "scratch": {
+    "accuracy": 0.7744859606455892,
+    "precision": 0.7909845788849348,
+    "recall": 0.7420431782773202,
+    "f1": 0.7657326596233348,
+    "roc_auc": 0.8501978991748836
+  },
+  "sklearn": {
+    "accuracy": 0.7877514923723192,
+    "precision": 0.7803443015907605,
+    "recall": 0.7970175829067438,
+    "f1": 0.7885928209645453,
+    "roc_auc": 0.8735948625748651
+  },
+  "baseline_accuracy": 0.5033163829316825,
+  "best_params": {
+    "criterion": "entropy",
+    "max_depth": 10,
+    "min_samples_leaf": 100
+  },
+  "cv_accuracy": 0.7913992837743649,
+  "median_threshold_usd": 63986.0,
+  "cap_usd": 383916.0,
+  "n_samples": 36184
+}

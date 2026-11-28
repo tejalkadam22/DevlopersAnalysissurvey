@@ -1,0 +1,16 @@
+,importance
+country=United States,0.5791036544400593
+years_coding_pro,0.23356786218505285
+country=Canada,0.06213353087484549
+years_coding,0.04751846606258688
+country=United Kingdom,0.022412389748927706
+continent=South America,0.017163073789993474
+continent=Oceania,0.014188714976815113
+continent=Europe,0.011893802394841326
+employment_type=Employed full-time,0.004383551165790665
+remote_work=Full in-person,0.0038113710841196817
+org_size_group=Large (500+),0.0020971515138448822
+num_databases_used,0.0007121253163371624
+org_size_group=Small (<20),0.0006443614587357171
+education_group=Postgraduate,0.00029142361850508115
+num_devtypes,7.852136954457187e-05

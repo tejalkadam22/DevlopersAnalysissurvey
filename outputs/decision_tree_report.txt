@@ -1,0 +1,192 @@
+DECISION TREE REPORT  -  DevScope Data Warehouse
+================================================
+Target      : high_salary = annual compensation > median (63,986 USD), outliers above p95 (383,916 USD) removed
+Samples     : 36,184   (train 27,138 / test 9,046, stratified)
+Features    : 45  (numeric experience/usage counts + one-hot country, continent, education, employment, remote, org size, age)
+
+[A] CART FROM SCRATCH (Gini, max_depth=5, min_samples_leaf=50)
+{
+  "accuracy": 0.7745,
+  "precision": 0.791,
+  "recall": 0.742,
+  "f1": 0.7657,
+  "roc_auc": 0.8502
+}
+
+[B] SCIKIT-LEARN (GridSearchCV 5-fold)  best params = {'criterion': 'entropy', 'max_depth': 10, 'min_samples_leaf': 100}
+CV accuracy = 0.7914
+{
+  "accuracy": 0.7878,
+  "precision": 0.7803,
+  "recall": 0.797,
+  "f1": 0.7886,
+  "roc_auc": 0.8736
+}
+
+Majority-class baseline accuracy = 0.5033
+
+Confusion matrix (sklearn, rows=actual, cols=predicted [low, high]):
+[[3545 1008]
+ [ 912 3581]]
+
+TOP FEATURES (sklearn)
+country=United States         0.4826
+years_coding_pro              0.2218
+country=Canada                0.0574
+continent=Oceania             0.0434
+years_coding                  0.0347
+continent=Europe              0.0298
+country=United Kingdom        0.0277
+country=Germany               0.0196
+org_size_group=Small (<20)    0.0166
+remote_work=Full in-person    0.0102
+
+DECISION RULES - from-scratch tree
+[node n=27138, gini=0.500]  split on country=United States
+IF country=United States = NO:
+|   [node n=21149, gini=0.466]  split on years_coding_pro
+|   IF years_coding_pro <= 5.5:
+|   |   [node n=9063, gini=0.295]  split on country=Canada
+|   |   IF country=Canada = NO:
+|   |   |   [node n=8699, gini=0.273]  split on continent=Oceania
+|   |   |   IF continent=Oceania = NO:
+|   |   |   |   [node n=8469, gini=0.258]  split on continent=Europe
+|   |   |   |   IF continent=Europe = NO:
+|   |   |   |   |   -> LOW  salary  (p_high=0.08, n=3779)
+|   |   |   |   IF continent=Europe = YES:
+|   |   |   |   |   -> LOW  salary  (p_high=0.21, n=4690)
+|   |   |   IF continent=Oceania = YES:
+|   |   |   |   [node n=230, gini=0.493]  split on years_coding_pro
+|   |   |   |   IF years_coding_pro <= 2.5:
+|   |   |   |   |   -> LOW  salary  (p_high=0.29, n=89)
+|   |   |   |   IF years_coding_pro > 2.5:
+|   |   |   |   |   -> HIGH salary  (p_high=0.73, n=141)
+|   |   IF country=Canada = YES:
+|   |   |   [node n=364, gini=0.485]  split on years_coding_pro
+|   |   |   IF years_coding_pro <= 2.5:
+|   |   |   |   [node n=139, gini=0.452]  split on years_coding_pro
+|   |   |   |   IF years_coding_pro <= 1.5:
+|   |   |   |   |   -> LOW  salary  (p_high=0.21, n=70)
+|   |   |   |   IF years_coding_pro > 1.5:
+|   |   |   |   |   -> LOW  salary  (p_high=0.48, n=69)
+|   |   |   IF years_coding_pro > 2.5:
+|   |   |   |   [node n=225, gini=0.391]  split on org_size_group=Large (500+)
+|   |   |   |   IF org_size_group=Large (500+) = NO:
+|   |   |   |   |   -> HIGH salary  (p_high=0.60, n=126)
+|   |   |   |   IF org_size_group=Large (500+) = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.90, n=99)
+|   IF years_coding_pro > 5.5:
+|   |   [node n=12086, gini=0.500]  split on years_coding
+|   |   IF years_coding <= 16.5:
+|   |   |   [node n=6237, gini=0.487]  split on country=Canada
+|   |   |   IF country=Canada = NO:
+|   |   |   |   [node n=5954, gini=0.478]  split on country=United Kingdom
+|   |   |   |   IF country=United Kingdom = NO:
+|   |   |   |   |   -> LOW  salary  (p_high=0.36, n=5429)
+|   |   |   |   IF country=United Kingdom = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.72, n=525)
+|   |   |   IF country=Canada = YES:
+|   |   |   |   [node n=283, gini=0.195]  split on org_size_group=Large (500+)
+|   |   |   |   IF org_size_group=Large (500+) = NO:
+|   |   |   |   |   -> HIGH salary  (p_high=0.85, n=156)
+|   |   |   |   IF org_size_group=Large (500+) = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.94, n=127)
+|   |   IF years_coding > 16.5:
+|   |   |   [node n=5849, gini=0.474]  split on continent=South America
+|   |   |   IF continent=South America = NO:
+|   |   |   |   [node n=5486, gini=0.462]  split on country=Canada
+|   |   |   |   IF country=Canada = NO:
+|   |   |   |   |   -> HIGH salary  (p_high=0.61, n=5083)
+|   |   |   |   IF country=Canada = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.92, n=403)
+|   |   |   IF continent=South America = YES:
+|   |   |   |   [node n=363, gini=0.397]  split on num_databases_used
+|   |   |   |   IF num_databases_used <= 4.5:
+|   |   |   |   |   -> LOW  salary  (p_high=0.24, n=285)
+|   |   |   |   IF num_databases_used > 4.5:
+|   |   |   |   |   -> LOW  salary  (p_high=0.41, n=78)
+IF country=United States = YES:
+|   [node n=5989, gini=0.108]  split on employment_type=Employed full-time
+|   IF employment_type=Employed full-time = NO:
+|   |   [node n=250, gini=0.392]  split on years_coding_pro
+|   |   IF years_coding_pro <= 5.5:
+|   |   |   -> LOW  salary  (p_high=0.42, n=53)
+|   |   IF years_coding_pro > 5.5:
+|   |   |   [node n=197, gini=0.299]  split on years_coding_pro
+|   |   |   IF years_coding_pro <= 14.5:
+|   |   |   |   -> HIGH salary  (p_high=0.74, n=66)
+|   |   |   IF years_coding_pro > 14.5:
+|   |   |   |   [node n=131, gini=0.248]  split on num_devtypes
+|   |   |   |   IF num_devtypes <= 2.5:
+|   |   |   |   |   -> HIGH salary  (p_high=0.81, n=58)
+|   |   |   |   IF num_devtypes > 2.5:
+|   |   |   |   |   -> HIGH salary  (p_high=0.89, n=73)
+|   IF employment_type=Employed full-time = YES:
+|   |   [node n=5739, gini=0.092]  split on remote_work=Full in-person
+|   |   IF remote_work=Full in-person = NO:
+|   |   |   [node n=5274, gini=0.069]  split on years_coding_pro
+|   |   |   IF years_coding_pro <= 1.5:
+|   |   |   |   [node n=326, gini=0.247]  split on education_group=Postgraduate
+|   |   |   |   IF education_group=Postgraduate = NO:
+|   |   |   |   |   -> HIGH salary  (p_high=0.83, n=271)
+|   |   |   |   IF education_group=Postgraduate = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.96, n=55)
+|   |   |   IF years_coding_pro > 1.5:
+|   |   |   |   [node n=4948, gini=0.056]  split on org_size_group=Small (<20)
+|   |   |   |   IF org_size_group=Small (<20) = NO:
+|   |   |   |   |   -> HIGH salary  (p_high=0.98, n=4485)
+|   |   |   |   IF org_size_group=Small (<20) = YES:
+|   |   |   |   |   -> HIGH salary  (p_high=0.91, n=463)
+|   |   IF remote_work=Full in-person = YES:
+|   |   |   [node n=465, gini=0.307]  split on years_coding
+|   |   |   IF years_coding <= 5.5:
+|   |   |   |   -> HIGH salary  (p_high=0.52, n=83)
+|   |   |   IF years_coding > 5.5:
+|   |   |   |   [node n=382, gini=0.220]  split on years_coding_pro
+|   |   |   |   IF years_coding_pro <= 5.5:
+|   |   |   |   |   -> HIGH salary  (p_high=0.77, n=159)
+|   |   |   |   IF years_coding_pro > 5.5:
+|   |   |   |   |   -> HIGH salary  (p_high=0.95, n=223)
+
+DECISION RULES - sklearn tree (depth limited to 4 for reading)
+|--- country=United States <= 0.50
+|   |--- years_coding_pro <= 5.50
+|   |   |--- country=Canada <= 0.50
+|   |   |   |--- continent=Oceania <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- continent=Oceania >  0.50
+|   |   |   |   |--- class: 1
+|   |   |--- country=Canada >  0.50
+|   |   |   |--- years_coding_pro <= 2.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- years_coding_pro >  2.50
+|   |   |   |   |--- class: 1
+|   |--- years_coding_pro >  5.50
+|   |   |--- years_coding <= 16.50
+|   |   |   |--- country=Canada <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- country=Canada >  0.50
+|   |   |   |   |--- class: 1
+|   |   |--- years_coding >  16.50
+|   |   |   |--- continent=South America <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- continent=South America >  0.50
+|   |   |   |   |--- class: 0
+|--- country=United States >  0.50
+|   |--- employment_type=Employed full-time <= 0.50
+|   |   |--- years_coding_pro <= 11.50
+|   |   |   |--- class: 1
+|   |   |--- years_coding_pro >  11.50
+|   |   |   |--- class: 1
+|   |--- employment_type=Employed full-time >  0.50
+|   |   |--- remote_work=Full in-person <= 0.50
+|   |   |   |--- years_coding_pro <= 1.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- years_coding_pro >  1.50
+|   |   |   |   |--- class: 1
+|   |   |--- remote_work=Full in-person >  0.50
+|   |   |   |--- years_coding <= 8.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- years_coding >  8.50
+|   |   |   |   |--- class: 1
+

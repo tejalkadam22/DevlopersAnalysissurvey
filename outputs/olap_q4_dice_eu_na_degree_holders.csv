@@ -1,0 +1,13 @@
+continent,education_group,remote_work,respondents,avg_comp_usd
+Europe,Postgraduate,Full in-person,1184,60625.0
+Europe,Postgraduate,Fully remote,3428,77831.0
+Europe,Postgraduate,"Hybrid (some remote, some in-person)",5791,69322.0
+Europe,Undergraduate,Full in-person,1482,51004.0
+Europe,Undergraduate,Fully remote,4712,72908.0
+Europe,Undergraduate,"Hybrid (some remote, some in-person)",6425,65578.0
+North America,Postgraduate,Full in-person,334,123109.0
+North America,Postgraduate,Fully remote,1855,154062.0
+North America,Postgraduate,"Hybrid (some remote, some in-person)",1231,148089.0
+North America,Undergraduate,Full in-person,1034,90127.0
+North America,Undergraduate,Fully remote,6311,134867.0
+North America,Undergraduate,"Hybrid (some remote, some in-person)",3090,130808.0

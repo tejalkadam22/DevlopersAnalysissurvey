@@ -1,0 +1,11 @@
+education_group,education_level,respondents,avg_comp_usd
+Undergraduate,"Bachelor’s degree (B.A., B.S., B.Eng., etc.)",4121,31077.0
+Postgraduate,"Master’s degree (M.A., M.S., M.Eng., MBA, etc.)",1129,36926.0
+School,"Secondary school (e.g. American high school, German Realschule or Gymnasium, etc.)",704,13458.0
+Undergraduate,Some college/university study without earning a degree,334,35189.0
+School,Primary/elementary school,158,7000.0
+Other,Something else,80,6582.0
+Postgraduate,"Professional degree (JD, MD, etc.)",46,9866.0
+Postgraduate,"Other doctoral degree (Ph.D., Ed.D., etc.)",23,57480.0
+Unknown,Unknown,23,50471.0
+Undergraduate,"Associate degree (A.A., A.S., etc.)",21,4386.0

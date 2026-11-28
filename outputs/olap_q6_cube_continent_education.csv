@@ -1,0 +1,50 @@
+continent,education_group,respondents,avg_comp_usd
+(all),(all),73268,80054.0
+(all),Other,1247,60456.0
+(all),Postgraduate,18776,84091.0
+(all),School,9710,65435.0
+(all),Undergraduate,41838,79599.0
+(all),Unknown,1697,45778.0
+Africa,(all),2664,31066.0
+Africa,Other,60,33360.0
+Africa,Postgraduate,380,39850.0
+Africa,School,412,29342.0
+Africa,Undergraduate,1797,29169.0
+Africa,Unknown,15,9925.0
+Asia,(all),15828,41007.0
+Asia,Other,263,39109.0
+Asia,Postgraduate,2709,50691.0
+Asia,School,2251,52885.0
+Asia,Undergraduate,10524,37756.0
+Asia,Unknown,81,38535.0
+Europe,(all),30592,68024.0
+Europe,Other,612,56389.0
+Europe,Postgraduate,10947,71320.0
+Europe,School,4620,59050.0
+Europe,Undergraduate,14350,66853.0
+Europe,Unknown,63,55796.0
+Nomadic / unknown,(all),37,90097.0
+Nomadic / unknown,Other,2,
+Nomadic / unknown,Postgraduate,9,83169.0
+Nomadic / unknown,School,6,
+Nomadic / unknown,Undergraduate,20,92616.0
+North America,(all),17027,134178.0
+North America,Other,232,93240.0
+North America,Postgraduate,3647,149175.0
+North America,School,1725,124119.0
+North America,Undergraduate,11389,130211.0
+North America,Unknown,34,
+Oceania,(all),1909,95249.0
+Oceania,Other,36,89367.0
+Oceania,Postgraduate,365,100699.0
+Oceania,School,279,94742.0
+Oceania,Undergraduate,1225,93748.0
+Oceania,Unknown,4,56292.0
+South America,(all),3714,38226.0
+South America,Other,42,35469.0
+South America,Postgraduate,719,46938.0
+South America,School,417,33195.0
+South America,Undergraduate,2533,36141.0
+South America,Unknown,3,
+Unknown,(all),1497,
+Unknown,Unknown,1497,

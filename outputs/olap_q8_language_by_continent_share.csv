@@ -1,0 +1,37 @@
+continent,language,pct_of_continent
+Africa,JavaScript,70.2
+Africa,HTML/CSS,63.1
+Africa,SQL,48.2
+Africa,Python,42.3
+Africa,Java,31.5
+Africa,TypeScript,30.8
+Asia,JavaScript,64.4
+Asia,HTML/CSS,54.8
+Asia,Python,46.6
+Asia,SQL,43.9
+Asia,Java,35.3
+Asia,TypeScript,29.0
+Europe,JavaScript,62.6
+Europe,HTML/CSS,53.5
+Europe,SQL,49.9
+Europe,Python,47.3
+Europe,TypeScript,36.3
+Europe,Java,34.3
+North America,JavaScript,66.8
+North America,HTML/CSS,54.5
+North America,SQL,51.3
+North America,Python,51.2
+North America,TypeScript,35.8
+North America,Java,30.1
+Oceania,JavaScript,66.8
+Oceania,HTML/CSS,55.7
+Oceania,SQL,49.5
+Oceania,Python,47.0
+Oceania,TypeScript,38.6
+Oceania,Java,23.2
+South America,JavaScript,68.8
+South America,HTML/CSS,55.6
+South America,SQL,51.7
+South America,Python,41.5
+South America,TypeScript,37.2
+South America,Java,30.8
